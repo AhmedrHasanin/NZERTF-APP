@@ -1,0 +1,53 @@
+{
+ "nist_rows": {
+  "pv": 8760,
+  "elec": 8760,
+  "hvac": 8760,
+  "env": 8760
+ },
+ "utc_offsets_in_file": {
+  "-04:00": 5711,
+  "-05:00": 3049
+ },
+ "est_unique": true,
+ "est_regular_missing": 0,
+ "est_first_last": [
+  "2015-02-01 00:00:00-05:00",
+  "2016-01-31 23:00:00-05:00"
+ ],
+ "pv_nan_hours": 87,
+ "load_invalid_hours": 333,
+ "load_channels": {
+  "n_load_channels_elec": 41,
+  "n_load_channels_total": 44
+ },
+ "days_excluded": 33,
+ "hours_excluded_day": 792,
+ "G_max_wm2": 1051.4479437990776,
+ "G_neg_hours": 0,
+ "pvgis_rows": 96408,
+ "pvgis_first_last": [
+  "2012-12-31 19:00:00-05:00",
+  "2023-12-31 18:00:00-05:00"
+ ],
+ "pvgis_missing_hours": 0,
+ "lag_corr_G": {
+  "-2": 0.7337,
+  "-1": 0.8807,
+  "0": 0.9434,
+  "1": 0.9051,
+  "2": 0.779
+ },
+ "corr_T": 0.9889,
+ "mean_T_bias_C": -0.562,
+ "n_overlap": 8673,
+ "eia_years": [
+  1990,
+  2020,
+  31
+ ],
+ "cpi_years": [
+  1990,
+  2020
+ ]
+}

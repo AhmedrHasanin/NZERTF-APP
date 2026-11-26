@@ -1,0 +1,193 @@
+{
+ "n_hours_fit": 7967,
+ "n_weeks": 52,
+ "cv_leave_one_week_out": {
+  "M0 single factor": {
+   "bias_pct": -0.024085011304476066,
+   "rmse_hourly": 86.46682833850245,
+   "rmse_daily_kwh_m2": 0.7504407798001468,
+   "rmse_daily_rel_pct": 16.82449769120503
+  },
+  "M1 season factor": {
+   "bias_pct": 0.0015858781397446657,
+   "rmse_hourly": 85.77888367797713,
+   "rmse_daily_kwh_m2": 0.7163263666770581,
+   "rmse_daily_rel_pct": 16.05967003221364
+  },
+  "M2 hour-block factor": {
+   "bias_pct": -0.020147379664471533,
+   "rmse_hourly": 86.04429594469255,
+   "rmse_daily_kwh_m2": 0.7547713934842104,
+   "rmse_daily_rel_pct": 16.921587830614076
+  },
+  "M3 affine": {
+   "bias_pct": -0.9062510935552214,
+   "rmse_hourly": 86.31059406782111,
+   "rmse_daily_kwh_m2": 0.7531476762728254,
+   "rmse_daily_rel_pct": 16.88518492287045
+  },
+  "M4 quantile map": {
+   "bias_pct": -3.233729883027963,
+   "rmse_hourly": 90.09216482743976,
+   "rmse_daily_kwh_m2": 0.776248232505408,
+   "rmse_daily_rel_pct": 17.40308755484648
+  },
+  "uncorrected ERA5": {
+   "bias_pct": 5.810953836362397,
+   "rmse_hourly": 89.28387461690319,
+   "rmse_daily_kwh_m2": 0.788966203992294,
+   "rmse_daily_rel_pct": 17.688217957774356
+  }
+ },
+ "cv_leave_one_month_out": {
+  "M0 single factor": {
+   "bias_pct": -0.15389101665775942,
+   "rmse_hourly": 86.59369673455568,
+   "rmse_daily_kwh_m2": 0.7556459188232205,
+   "rmse_daily_rel_pct": 16.941194240530915
+  },
+  "M1 season factor": {
+   "bias_pct": -0.16790229205481141,
+   "rmse_hourly": 86.00494804680038,
+   "rmse_daily_kwh_m2": 0.7233301835537308,
+   "rmse_daily_rel_pct": 16.21669201721635
+  },
+  "M2 hour-block factor": {
+   "bias_pct": -0.16166437375686984,
+   "rmse_hourly": 86.27544064973439,
+   "rmse_daily_kwh_m2": 0.7606829508827571,
+   "rmse_daily_rel_pct": 17.054121917887105
+  },
+  "M3 affine": {
+   "bias_pct": -1.0060628072339861,
+   "rmse_hourly": 86.41657062674004,
+   "rmse_daily_kwh_m2": 0.7571195020724271,
+   "rmse_daily_rel_pct": 16.974231221784354
+  },
+  "M4 quantile map": {
+   "bias_pct": -3.35338092602326,
+   "rmse_hourly": 90.38076312888452,
+   "rmse_daily_kwh_m2": 0.7830072802014316,
+   "rmse_daily_rel_pct": 17.554621940260315
+  },
+  "uncorrected ERA5": {
+   "bias_pct": 5.810953836362397,
+   "rmse_hourly": 89.28387461690319,
+   "rmse_daily_kwh_m2": 0.788966203992294,
+   "rmse_daily_rel_pct": 17.688217957774356
+  }
+ },
+ "tmod": {
+  "ERA5 T2m | origin": {
+   "c": 0.027917209494052152,
+   "a": 0.0,
+   "cv_rmse_C": 3.0027274039037266,
+   "cv_bias_C": -0.18952695438239803
+  },
+  "ERA5 T2m | intercept": {
+   "c": 0.0292424717400514,
+   "a": -0.8359408636615795,
+   "cv_rmse_C": 2.977537761743241,
+   "cv_bias_C": 0.0022250340950064618
+  },
+  "measured roof T | origin": {
+   "c": 0.027246525570191568,
+   "a": 0.0,
+   "cv_rmse_C": 2.8554583839453347,
+   "cv_bias_C": -0.2687005481418869
+  },
+  "measured roof T | intercept": {
+   "c": 0.029123952952255987,
+   "a": -1.1842322317432958,
+   "cv_rmse_C": 2.7993223751745258,
+   "cv_bias_C": 0.003903741712093211
+  }
+ },
+ "paired_M0_vs_M1": {
+  "mean_mse_gain": 0.05003790039029733,
+  "ci95": [
+   -0.002379742032022096,
+   0.10734616951840689
+  ]
+ },
+ "k_single": 0.9450817365719141,
+ "k_boot_pct": {
+  "5": 0.9252248682342378,
+  "50": 0.9451724080811261,
+  "95": 0.9643566588299484
+ },
+ "k_boot_sd": 0.011785513229518894,
+ "annual_kwh_m2_raw_mean": 1707.9730963636364,
+ "annual_kwh_m2_raw_sd": 51.648562986040794,
+ "annual_E_ac_pvwatts_mean_kwh": 15271.796644395228,
+ "annual_E_ac_sd_kwh": 430.7979630429792,
+ "annual_table": [
+  {
+   "year": 2013,
+   "ERA5_raw_kwh_m2": 1710.4,
+   "G_kwh_m2": 1616.5,
+   "E_ac_kwh": 15343.1
+  },
+  {
+   "year": 2014,
+   "ERA5_raw_kwh_m2": 1711.9,
+   "G_kwh_m2": 1617.9,
+   "E_ac_kwh": 15375.6
+  },
+  {
+   "year": 2015,
+   "ERA5_raw_kwh_m2": 1701.4,
+   "G_kwh_m2": 1607.9,
+   "E_ac_kwh": 15217.1
+  },
+  {
+   "year": 2016,
+   "ERA5_raw_kwh_m2": 1726.7,
+   "G_kwh_m2": 1631.9,
+   "E_ac_kwh": 15421.9
+  },
+  {
+   "year": 2017,
+   "ERA5_raw_kwh_m2": 1679.0,
+   "G_kwh_m2": 1586.7,
+   "E_ac_kwh": 15009.4
+  },
+  {
+   "year": 2018,
+   "ERA5_raw_kwh_m2": 1584.2,
+   "G_kwh_m2": 1497.2,
+   "E_ac_kwh": 14232.3
+  },
+  {
+   "year": 2019,
+   "ERA5_raw_kwh_m2": 1724.8,
+   "G_kwh_m2": 1630.1,
+   "E_ac_kwh": 15368.1
+  },
+  {
+   "year": 2020,
+   "ERA5_raw_kwh_m2": 1673.1,
+   "G_kwh_m2": 1581.3,
+   "E_ac_kwh": 14962.6
+  },
+  {
+   "year": 2021,
+   "ERA5_raw_kwh_m2": 1748.2,
+   "G_kwh_m2": 1652.2,
+   "E_ac_kwh": 15583.6
+  },
+  {
+   "year": 2022,
+   "ERA5_raw_kwh_m2": 1745.3,
+   "G_kwh_m2": 1649.5,
+   "E_ac_kwh": 15618.9
+  },
+  {
+   "year": 2023,
+   "ERA5_raw_kwh_m2": 1782.7,
+   "G_kwh_m2": 1684.8,
+   "E_ac_kwh": 15857.1
+  }
+ ],
+ "test_year_era_rank": 4
+}

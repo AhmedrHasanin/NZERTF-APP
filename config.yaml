@@ -1,0 +1,87 @@
+# NZERTF stochastic techno-economic study: all inputs and their labels.
+# Labels: [measured] measured data | [public: source] public data | [paper: source] taken from a paper | [assumption: why] our assumption
+# Dollar year: 2025 real unless stated. (Extended phase by phase.)
+
+paths:
+  raw: data/raw
+  out: outputs
+
+random_seed: 20260121
+
+site:                                  # [public: PVGIS-ERA5 request metadata]
+  lat: 39.138
+  lon: -77.219
+  slope_deg: 18
+  azimuth_deg: 0
+  tz_fixed_offset_h: -5                # EST all year, avoids duplicate/missing hours at DST changes
+
+array:                                 # [measured/design: NIST NZERTF documentation, user's earlier report]
+  kwp: 10.24
+  area_m2: 52.16
+  inverter_ac_kw: 10.0
+  eta_stc_pvwatts: 0.955               # PVWatts-type factor used by the earlier report [paper: user's Loss Analysis report]
+  gamma_pmp_per_K: -0.0038             # module datasheet [measured/datasheet]
+  t_ref_c: 25.0
+
+screening:                             # [measured: NIST year-2 event log Log_NZERTF_Year2_ForDataRelease_1.xls]
+  # Note: log rows for 21-31 Jan are typed as year 2015 but belong to Jan 2016 (test year 2 ends 31 Jan 2016).
+  snow_ice_days:
+    - [2015-02-14, 2015-02-22]
+    - [2015-02-26, 2015-02-27]
+    - [2015-03-01, 2015-03-02]
+    - [2015-03-05, 2015-03-08]
+    - [2015-03-20, 2015-03-21]
+    - [2016-01-21, 2016-01-25]
+    - [2016-01-27, 2016-01-27]
+    - [2016-01-29, 2016-01-29]
+  outage_days: [2015-02-02, 2015-05-12, 2015-09-16, 2016-01-26]
+  shutdown_days: [[2015-10-20, 2015-10-22]]   # system shutdown, logged separately
+
+validation_targets:                    # from the user's earlier deterministic report (valid hours with measured PV)
+  n_valid_hours_approx: 7725
+  consumption_kwh: 9230
+  pv_meas_kwh: 12688
+  pv_sim_kwh: 13332
+  import_kwh: 5307
+  export_kwh: 8765
+  self_consumption: 0.309
+  self_sufficiency: 0.425
+  ratio_meas_sim: 0.952
+  tolerance: 0.01
+
+# ------------------------------------------------------------------ Phase 4 inputs (label, value, source)
+cpi_extra:                             # [public: FRED CPIAUCSL annual average (seasonally adjusted); NSA differs <0.02%]
+  y2024: 313.698
+  y2025: 321.962
+eia_md_residential_cents:              # [public: EIA Electric Power Annual Table 2.10, "values are final"; verified 2026-11-21]
+  y2024: 17.86
+  y2025: 19.53
+  # The EIA 2026 correction concerns the March 2026 monthly table (EPM 5.6A/B), not these annual values.
+  # 2021-2023 annual values could not be retrieved (archived EIA pages blocked): not used.
+capex:                                 # [public: LBNL Tracking the Sun, 2025 data update, slide 35: stand-alone host-owned residential, 2024 installs, real 2024 USD, before incentives]
+  usd_per_w_p20_p50_p80_2024usd: [3.0, 4.0, 5.2]
+  shape: lognormal                     # [assumption: only 3 quantiles known; checked against them]
+  shift_usd_per_w: 0.0                 # LBNL 2026 update: 2025 median fell ~0.5 USD/W real (percentiles not available in text): sensitivity only
+discount_rate_real:                    # [public: NIST IR 85-3273-40 (2025) p.1-2: OMB A-94 real 7-yr 1.8%, 30-yr 2.3%; DOE/FEMP 3.0% floor]
+  low: 0.018
+  high: 0.030
+  shape: uniform                       # [assumption: no data on shape; OMB 2026 values 1.4-2.0% are lower]
+om_usd_per_year_2014: 160              # [paper: NIST TN 1892] inflated to 2025 USD with CPI-U
+inverter:
+  cost_usd_2014: 2200                  # [paper: NIST TN 1892 (HOMER inverter cost)] inflated with CPI-U
+  replace_year_range: [10, 15]         # [assumption: typical string-inverter life; no data supplied]
+life_years: 25                         # [paper: NIST TN 1892]
+degradation_pct_per_year_range: [0.2, 1.0]   # [paper: Jordan & Kurtz 2013 median 0.5; Jordan et al. 2016 x-Si median 0.5-0.6, mean 0.8-0.9; range = assumption]
+tariff:
+  fixed_usd_per_month: 8.80            # [public: Maryland OPC Summer 2025 factsheet, Pepco; same with and without PV, so it cancels in NPV]
+  volumetric_level: eia_md_average     # retail volumetric level = EIA Maryland residential average 2025 (simplification, see report)
+  price_path: block_bootstrap_real_changes_1991_2020
+net_metering:
+  net_year_start_month: 5              # [public: PSC 2024 net metering report Table 1: Pepco payouts for 12 months ending April 30]
+  credit_share_range: [0.53, 0.65]     # surplus paid at supply (commodity) price / retail level. Evidence: Pepco SOS 10.4 c (summer 2025, OPC),
+                                       # 12-month averages 11.45 c (Jun25-May26) and 12.77 c (Jun26-May27) from OPC seasonal supply 10.4/12.2 and 11.6/13.6,
+                                       # divided by EIA MD average 19.53 c. Shape uniform = assumption. Winter figures include bulk transmission: upper bound.
+  sellback_fraction_cases_TN1892: [0.7, 1.0, 1.2]   # tariff-design cases of TN 1892 for other cities: not used (not Maryland law)
+monte_carlo:
+  n_runs: 10000
+  weather_unit: year                   # year | month  (whole-year draws by default: fewest assumptions)
